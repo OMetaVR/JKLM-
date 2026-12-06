@@ -87,6 +87,16 @@ I am not responsible for any actions taken towards you for using this tool in pu
    - Click "Load Temporary Add-on"
    - Select `manifest.json` from the JKLM+ folder
 
+### Prebuilt
+
+Don't want to build it yourself? Download `jklmplus-firefox.zip` from the [latest release](https://github.com/OMetaVR/JKLM-/releases/tag/latest), unzip it, and load its `manifest.json` the same way as step 4 above.
+
+### Troubleshooting
+
+- **The extension icon is grayed out on jklm.fun** - That's normal. JKLM+ has no toolbar button; it injects straight into the page. Open the menu with the keybind (default `\`) once you're on jklm.fun.
+- **`npm install` reports vulnerabilities** - These are in the build tools (webpack, babel, etc.), not in the extension itself, and don't affect whether it works. `npm audit --omit=dev` shows 0.
+- **Temporary add-ons are removed when Firefox closes** - Load it again from `about:debugging` after a restart.
+
 ### Permanent Install
 
 Package the extension as an `.xpi` file. If you don't know how to install an xpi file then google it.
@@ -95,7 +105,7 @@ Package the extension as an `.xpi` file. If you don't know how to install an xpi
 
 1. Go to [jklm.fun](https://jklm.fun)
 2. Join or create a game
-3. Press the menu keybind (default: backtick `` ` ``) to toggle the menu
+3. Press the menu keybind (default: backslash `\`) to toggle the menu
 4. Enable the features you want from the panels
 
 ## Settings
