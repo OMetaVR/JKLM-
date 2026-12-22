@@ -11,6 +11,7 @@ import WordListPlaceholder from './components/WordListPlaceholder';
 import TurnTimer from './components/TurnTimer';
 import FloatingSilentTyperBadge from './components/FloatingSilentTyperBadge';
 import FloatingAnswerBadge from './components/FloatingAnswerBadge';
+import FloatingMenuToggle from './components/FloatingMenuToggle';
 import WordLearner from './components/WordLearner';
 import './styles.css';
 import './styles/theme.css';
@@ -52,6 +53,12 @@ class JKLMPlus {
 
         document.addEventListener('keydown', this.handleGlobalKeypress.bind(this));
         document.addEventListener('jklm-mini-iframe-keybind', this.handleIframeKeybind.bind(this));
+        window.addEventListener('jklm-mini-toggle-menu', this.handleMenuToggleEvent.bind(this));
+    }
+
+    handleMenuToggleEvent(e) {
+        const nextVisible = typeof e.detail?.visible === 'boolean' ? e.detail.visible : !this.isVisible;
+        this.toggleVisibility(nextVisible);
     }
 
     handleIframeKeybind(e) {
@@ -157,6 +164,17 @@ class JKLMPlus {
         
         const wordLearnerRoot = createRoot(wordLearnerContainer);
         wordLearnerRoot.render(<WordLearner />);
+
+        const floatingToggleContainer = document.createElement('div');
+        floatingToggleContainer.id = 'jklm-mini-floating-toggle-root';
+        document.body.appendChild(floatingToggleContainer);
+
+        const floatingToggleRoot = createRoot(floatingToggleContainer);
+        floatingToggleRoot.render(
+            <ThemeProvider>
+                <FloatingMenuToggle />
+            </ThemeProvider>
+        );
     }
 
     handleGlobalKeypress(e) {

@@ -99,6 +99,7 @@ const ProfilesPanel = () => {
     const bombPartyFeatures = savedFeatures ? JSON.parse(savedFeatures) : [];
     const bombPartyPosition = localStorage.getItem('jklm-mini-bombparty-position');
     const wordListPosition = localStorage.getItem('jklm-mini-wordlist-position');
+    const floatingTogglePosition = localStorage.getItem('jklm-mini-floating-toggle-position');
     const debugSettingsRaw = localStorage.getItem('jklm-mini-debug-settings');
     const debugSettings = debugSettingsRaw ? JSON.parse(debugSettingsRaw) : {};
     
@@ -106,13 +107,15 @@ const ProfilesPanel = () => {
       bombPartyFeatures,
       positions: {
         bombParty: bombPartyPosition ? JSON.parse(bombPartyPosition) : null,
-        wordList: wordListPosition ? JSON.parse(wordListPosition) : null
+        wordList: wordListPosition ? JSON.parse(wordListPosition) : null,
+        floatingToggle: floatingTogglePosition ? JSON.parse(floatingTogglePosition) : null
       },
       guiSettings: {
         theme: localStorage.getItem('jklm-mini-theme') || 'dark',
         accentColor: localStorage.getItem('jklm-mini-accent-color') || 'purple',
         animationsEnabled: localStorage.getItem('jklm-mini-animations-enabled') !== 'false',
-        hideTitlebars: localStorage.getItem('jklm-mini-hide-titlebars') === 'true'
+        hideTitlebars: localStorage.getItem('jklm-mini-hide-titlebars') === 'true',
+        floatingButtonEnabled: localStorage.getItem('jklm-mini-floating-button-enabled')
       },
       generalSettings: {
         autoSaveEnabled: localStorage.getItem('jklm-mini-auto-save-enabled') !== 'false',
@@ -284,6 +287,10 @@ const ProfilesPanel = () => {
         if (settings?.positions?.wordList) {
           localStorage.setItem('jklm-mini-wordlist-position', JSON.stringify(settings.positions.wordList));
         }
+
+        if (settings?.positions?.floatingToggle) {
+          localStorage.setItem('jklm-mini-floating-toggle-position', JSON.stringify(settings.positions.floatingToggle));
+        }
         
         if (settings?.guiSettings) {
           if (settings.guiSettings.theme !== undefined) {
@@ -297,6 +304,9 @@ const ProfilesPanel = () => {
           }
           if (settings.guiSettings.hideTitlebars !== undefined) {
             localStorage.setItem('jklm-mini-hide-titlebars', settings.guiSettings.hideTitlebars);
+          }
+          if (settings.guiSettings.floatingButtonEnabled !== undefined && settings.guiSettings.floatingButtonEnabled !== null) {
+            localStorage.setItem('jklm-mini-floating-button-enabled', settings.guiSettings.floatingButtonEnabled);
           }
         }
         

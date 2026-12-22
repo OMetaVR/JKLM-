@@ -6,6 +6,7 @@ import { useAnimation } from '../context/AnimationContext';
 import { useKeybind } from '../context/KeybindContext';
 import AccentColorPicker from './AccentColorPicker';
 import debugLogger from '../utils/debugLogger';
+import { getFloatingButtonEnabled, setFloatingButtonEnabled } from '../utils/deviceDetector';
 import learnedWords from '../data/learnedWords';
 import '../styles/navPanel.css';
 import {
@@ -19,7 +20,7 @@ import {
   ChevronRightIcon
 } from './Icons';
 
-const NavPanel = ({ onSelectPanel, activePanels = [] }) => {
+const NavPanel = ({ onSelectPanel, activePanels = [], onClose }) => {
   const { isDark, toggleTheme } = useTheme();
   const { animationsEnabled, getAnimationDuration, getTransition } = useAnimation();
   const { menuToggleKeybind, isEditingMenuKeybind, startEditingMenuKeybind, setNewMenuKeybind } = useKeybind();
@@ -41,6 +42,14 @@ const NavPanel = ({ onSelectPanel, activePanels = [] }) => {
     const stored = localStorage.getItem('jklm-mini-hide-titlebars');
     return stored === 'true';
   });
+
+  const [floatingButtonEnabled, setFloatingButtonState] = useState(() => getFloatingButtonEnabled());
+
+  const toggleFloatingButton = () => {
+    const newValue = !floatingButtonEnabled;
+    setFloatingButtonState(newValue);
+    setFloatingButtonEnabled(newValue);
+  };
   
   const toggleHideTitlebars = () => {
     const newValue = !hideTitlebars;
@@ -154,7 +163,10 @@ const NavPanel = ({ onSelectPanel, activePanels = [] }) => {
 
   const [position, setPosition] = useState(() => {
     const savedPosition = localStorage.getItem('jklm-mini-menu-position');
-    return savedPosition ? JSON.parse(savedPosition) : { x: 100, y: 100 };
+    if (savedPosition) {
+      return JSON.parse(savedPosition);
+    }
+    return window.innerWidth <= 600 ? { x: -120, y: -150 } : { x: 100, y: 100 };
   });
 
   const handleDragEnd = (event, info) => {
@@ -166,7 +178,7 @@ const NavPanel = ({ onSelectPanel, activePanels = [] }) => {
   const menuHeights = {
     main: 235,
     settings: 245,
-    gui: 194,
+    gui: 236,
     general: 370,
     developer: 400,
     notification: 310
@@ -318,6 +330,7 @@ const NavPanel = ({ onSelectPanel, activePanels = [] }) => {
     { id: 'theme', name: 'Dark Theme', type: 'toggle', enabled: isDark, onToggle: toggleTheme },
     { id: 'hide_titlebars', name: 'Hide Titlebars', type: 'toggle', enabled: hideTitlebars, onToggle: toggleHideTitlebars },
     { id: 'animations', name: 'Animations', type: 'toggle', enabled: animationsEnabled, onToggle: useAnimation().toggleAnimations },
+    { id: 'floating_button', name: 'Floating Button', type: 'toggle', enabled: floatingButtonEnabled, onToggle: toggleFloatingButton },
     { id: 'accent_color', name: 'Accent', type: 'special' },
   ];
   
@@ -592,6 +605,7 @@ const NavPanel = ({ onSelectPanel, activePanels = [] }) => {
     localStorage.removeItem('jklm-mini-timer-position');
     localStorage.removeItem('jklm-mini-profiles-position');
     localStorage.removeItem('jklm-mini-silent-typer-badge-position');
+    localStorage.removeItem('jklm-mini-floating-toggle-position');
     window.location.reload();
   };
 
@@ -675,7 +689,7 @@ const NavPanel = ({ onSelectPanel, activePanels = [] }) => {
       return <SettingsIcon />;
     }
     
-    if (showSettings && !showGUISettings && !showGeneralSettings) {
+    if (showSettings && !showGUISettings && !showGeneralSettings && !showDeveloperSettings && !showNotificationSettings && !floatingButtonEnabled) {
       return (
         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
           <line x1="18" y1="6" x2="6" y2="18"></line>
@@ -724,20 +738,38 @@ const NavPanel = ({ onSelectPanel, activePanels = [] }) => {
       <motion.div 
         className="nav-header"
         onPointerDown={(e) => {
-          if (e.target.closest('.nav-settings-btn')) {
+          if (e.target.closest('.nav-settings-btn') || e.target.closest('.nav-close-btn')) {
             e.stopPropagation();
           }
         }}
       >
         {getHeaderTitle()}
-        <motion.button 
-          className="nav-settings-btn"
-          whileHover={animationsEnabled ? { rotate: !showSettings ? 45 : 0 } : {}}
-          transition={{ duration: getAnimationDuration(0.2) }}
-          onClick={handleHeaderButtonClick}
-        >
-          {getHeaderButton()}
-        </motion.button>
+        <div className="nav-header-actions">
+          <motion.button 
+            className="nav-settings-btn"
+            whileHover={animationsEnabled ? { rotate: !showSettings ? 45 : 0 } : {}}
+            transition={{ duration: getAnimationDuration(0.2) }}
+            onClick={handleHeaderButtonClick}
+            aria-label={showSettings ? 'Back' : 'Settings'}
+            title={showSettings ? 'Back' : 'Settings'}
+          >
+            {getHeaderButton()}
+          </motion.button>
+          {floatingButtonEnabled && onClose && (
+            <button
+              type="button"
+              className="nav-close-btn"
+              onClick={onClose}
+              aria-label="Close JKLM+ menu"
+              title="Close menu"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+              </svg>
+            </button>
+          )}
+        </div>
       </motion.div>
 
       <motion.div

@@ -1,0 +1,70 @@
+.jklm-floating-toggle {
+  position: fixed;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  margin: 0;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background-color: #141414;
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.28);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 10002;
+  opacity: 0.88;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: none;
+  pointer-events: auto;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  outline: none;
+}
+
+[data-animations="enabled"] .jklm-floating-toggle {
+  transition: opacity 150ms ease, border-color 150ms ease, background-color 150ms ease;
+}
+
+.jklm-floating-toggle.light {
+  background-color: #f0f0f0;
+  color: #1a1a1a;
+  border-color: rgba(0, 0, 0, 0.14);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
+}
+
+.jklm-floating-toggle:hover,
+.jklm-floating-toggle:focus-visible {
+  opacity: 1;
+  border-color: var(--floating-accent, var(--accent-primary, #9b59b6));
+}
+
+.jklm-floating-toggle.dragging {
+  opacity: 1;
+  cursor: grabbing;
+  border-color: var(--floating-accent, var(--accent-primary, #9b59b6));
+}
+
+.jklm-floating-toggle-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.jklm-floating-toggle-letter {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: inherit;
+}
+
+.jklm-floating-toggle-plus {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--floating-accent, var(--accent-primary, #9b59b6));
+  margin-left: 1px;
+}

@@ -59,8 +59,16 @@
   margin-left: 1px;
 }
 
-/* Settings button */
-.nav-settings-btn {
+/* Header action buttons */
+.nav-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Settings & close buttons */
+.nav-settings-btn,
+.nav-close-btn {
   color: #a3a3a3;
   cursor: pointer;
   background: none;
@@ -69,30 +77,45 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  border-radius: 4px;
 }
 
-[data-animations="enabled"] .nav-settings-btn {
-  transition: color var(--transition-speed-fast);
+[data-animations="enabled"] .nav-settings-btn,
+[data-animations="enabled"] .nav-close-btn {
+  transition: color var(--transition-speed-fast), background-color var(--transition-speed-fast);
 }
 
-.nav-settings-btn svg {
+.nav-settings-btn svg,
+.nav-close-btn svg {
   stroke: #a3a3a3;
 }
 
-[data-theme="light"] .nav-settings-btn {
+[data-theme="light"] .nav-settings-btn,
+[data-theme="light"] .nav-close-btn {
   color: #666666;
 }
 
-[data-theme="light"] .nav-settings-btn svg {
+[data-theme="light"] .nav-settings-btn svg,
+[data-theme="light"] .nav-close-btn svg {
   stroke: #666666;
 }
 
-.nav-settings-btn:hover {
+.nav-settings-btn:hover,
+.nav-close-btn:hover {
   color: var(--text-primary);
 }
 
-.nav-settings-btn:hover svg {
+.nav-settings-btn:hover svg,
+.nav-close-btn:hover svg {
   stroke: var(--text-primary);
+}
+
+.nav-close-btn:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+[data-theme="light"] .nav-close-btn:hover {
+  background-color: rgba(0, 0, 0, 0.08);
 }
 
 /* Content container for smooth scaling */
